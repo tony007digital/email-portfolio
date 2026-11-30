@@ -22,6 +22,7 @@
   --have-soft:#e2f4ea;
   --miss:#9a5b00;
   --miss-soft:#fff1d6;
+  --err:#b42318;
   --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
   --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -31,13 +32,13 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --paper:#0c121b; --surface:#141c28; --ink:#e8edf4; --muted:#9aa6b5; --line:#263244;
-    --accent:#6f95ff; --accent-soft:#1a2747; --have:#5fd394; --have-soft:#11291d; --miss:#f0b65a; --miss-soft:#2e230f;
+    --accent:#6f95ff; --accent-soft:#1a2747; --have:#5fd394; --have-soft:#11291d; --miss:#f0b65a; --miss-soft:#2e230f; --err:#ff8a80;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --paper:#0c121b; --surface:#141c28; --ink:#e8edf4; --muted:#9aa6b5; --line:#263244;
-  --accent:#6f95ff; --accent-soft:#1a2747; --have:#5fd394; --have-soft:#11291d; --miss:#f0b65a; --miss-soft:#2e230f;
+  --accent:#6f95ff; --accent-soft:#1a2747; --have:#5fd394; --have-soft:#11291d; --miss:#f0b65a; --miss-soft:#2e230f; --err:#ff8a80;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -141,6 +142,9 @@ textarea{resize:vertical}
 .strip input[type=email]{width:240px}
 .note{font-size:13.5px;color:var(--muted)}
 .note.ok{color:var(--have)}
+.note.bad{color:var(--err);font-weight:600}
+.field-err{color:var(--err);font-size:14px;font-weight:600;margin:4px 0 0}
+.field-err[hidden]{display:none}
 
 /* lower sections */
 .more{border-top:1px solid var(--line);padding:34px 0;display:grid;grid-template-columns:260px 1fr;gap:28px}
@@ -165,7 +169,11 @@ form.stack{display:flex;flex-direction:column;gap:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:560px){.grid2{grid-template-columns:1fr}}
 .check{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;font-weight:400}
-.check input{margin-top:4px}
+.check{cursor:pointer;padding:4px 0}
+.check input{margin-top:2px;width:22px;height:22px;flex:0 0 22px;accent-color:var(--accent)}
+.check.invalid{color:var(--err)}
+.check.invalid input{outline:2px solid var(--err);outline-offset:2px}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--err)}
 .who{display:flex;gap:18px;align-items:center}
 .who img{width:96px;height:96px;border-radius:50%;flex:none}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13.5px}
@@ -288,7 +296,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
         </ul>
         <p class="small" style="margin-top:12px">First name or anonymous, your choice. No confidential employer material or client data.</p>
       </div>
-      <form class="box stack" name="hired-story" method="POST" data-netlify="true" id="story-form">
+      <form class="box stack" name="hired-story" method="POST" data-netlify="true" id="story-form" novalidate>
         <input type="hidden" name="form-name" value="hired-story">
         <div class="grid2">
           <div><label for="s-role">Role you landed</label><input type="text" id="s-role" name="role" placeholder="Email Developer"></div>
@@ -297,14 +305,15 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
         <div><label for="s-q">One interview question and your answer</label><textarea id="s-q" name="interview" rows="3"></textarea></div>
         <div class="grid2">
           <div><label for="s-head">Headline you applied with</label><input type="text" id="s-head" name="headline"></div>
-          <div><label for="s-port">Portfolio link <span class="hint">(optional)</span></label><input type="url" id="s-port" name="portfolio" placeholder="https://"></div>
+          <div><label for="s-port">Portfolio link <span class="hint">(optional)</span></label><input type="url" id="s-port" name="portfolio" placeholder="yoursite.com" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="s-port-err"><p class="field-err" id="s-port-err" role="alert" hidden></p></div>
         </div>
         <div class="grid2">
           <div><label for="s-name">Name to show</label><input type="text" id="s-name" name="display_name" placeholder="First name or Anonymous"></div>
-          <div><label for="s-email">Your email <span class="hint">(not shown)</span></label><input type="email" id="s-email" name="email"></div>
+          <div><label for="s-email">Your email <span class="hint">(not shown)</span></label><input type="email" id="s-email" name="email" autocapitalize="off" autocorrect="off" aria-describedby="s-email-err"><p class="field-err" id="s-email-err" role="alert" hidden></p></div>
         </div>
-        <label class="check"><input type="checkbox" id="s-ok" name="consent" value="yes" required> This is my own experience and has no confidential employer material.</label>
-        <div class="row"><button class="btn" type="submit">Share my story</button><span class="note" id="story-note" aria-live="polite"></span></div>
+        <div><label class="check" for="s-ok"><input type="checkbox" id="s-ok" name="consent" value="yes" required aria-describedby="s-ok-err"> <span>This is my own experience and has no confidential employer material.</span></label>
+        <p class="field-err" id="s-ok-err" role="alert" hidden>Tick this box to confirm the story is your own before sending.</p></div>
+        <div class="row"><button class="btn" type="submit" id="story-btn">Share my story</button><span class="note" id="story-note" aria-live="polite"></span></div>
       </form>
     </div>
   </section>
@@ -680,13 +689,16 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
   function encode(data){
     return Object.keys(data).map(function(k){ return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]); }).join("&");
   }
-  function wire(formId, noteId, okText, extra){
+  function wire(formId, noteId, okText, extra, validate){
     var f = document.getElementById(formId);
     f.addEventListener("submit", function(e){
       e.preventDefault();
       var note = document.getElementById(noteId);
-      if (f.checkValidity && !f.checkValidity()){
-        note.className = "note"; note.textContent = "Please fill in the required field first.";
+      if (validate){
+        var msg = validate(f);
+        if (msg){ note.className = "note bad"; note.textContent = msg; return; }
+      } else if (f.checkValidity && !f.checkValidity()){
+        note.className = "note bad"; note.textContent = "Please fill in the required field first.";
         return;
       }
       var data = {};
@@ -697,22 +709,69 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
         note.textContent = "Preview only: on the live site this goes straight to Tony.";
         return;
       }
+      var btn = f.querySelector('button[type="submit"]');
+      var lone = f.querySelectorAll('button[type="submit"]').length === 1;
+      if (lone){ btn.disabled = true; }
+      note.className = "note"; note.textContent = "Sending...";
       fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:encode(data)})
         .then(function(res){
           if (!res.ok) throw new Error(res.status);
           note.className = "note ok"; note.textContent = okText;
           if (formId !== "useful-form") f.reset();
         })
-        .catch(function(){ note.className = "note"; note.textContent = "That didn't send. Check your connection and try again."; });
+        .catch(function(){ note.className = "note bad"; note.textContent = "That didn't send. Check your connection and try again."; })
+        .then(function(){ if (lone) btn.disabled = false; });
     });
   }
+
+  /* Story form: the browser's own validation bubble is easy to miss on phones
+     (and iOS can block the submit with no message at all), so this form uses
+     novalidate and shows its own errors next to each field. */
+  function fieldError(input, errId, msg){
+    var err = document.getElementById(errId);
+    var wrap = input.type === "checkbox" ? input.closest(".check") : null;
+    if (msg){
+      err.textContent = msg; err.hidden = false;
+      input.setAttribute("aria-invalid", "true");
+      if (wrap) wrap.classList.add("invalid");
+    } else {
+      err.hidden = true;
+      input.removeAttribute("aria-invalid");
+      if (wrap) wrap.classList.remove("invalid");
+    }
+    return !msg;
+  }
+  function fixUrl(input){
+    var v = input.value.trim();
+    if (v && !/^[a-z][a-z0-9+.-]*:\/\//i.test(v) && /^[^\s@]+\.[^\s@]+/.test(v)) v = "https://" + v;
+    input.value = v;
+  }
+  function validateStory(f){
+    var ok = document.getElementById("s-ok");
+    var port = document.getElementById("s-port");
+    var email = document.getElementById("s-email");
+    fixUrl(port);
+    email.value = email.value.trim();
+    var first = null;
+    if (!fieldError(port, "s-port-err", port.value && !port.validity.valid ? "That link doesn't look right. Try something like yoursite.com." : "")) first = first || port;
+    if (!fieldError(email, "s-email-err", email.value && !email.validity.valid ? "That email address doesn't look right." : "")) first = first || email;
+    if (!fieldError(ok, "s-ok-err", ok.checked ? "" : "Tick this box to confirm the story is your own before sending.")) first = first || ok;
+    if (!first) return "";
+    first.scrollIntoView({block: "center", behavior: "smooth"});
+    setTimeout(function(){ first.focus({preventScroll: true}); }, 300);
+    return first === ok ? "Tick the box above to send your story." : "Fix the highlighted field above, then send.";
+  }
+  document.getElementById("s-ok").addEventListener("change", function(){
+    if (this.checked) fieldError(this, "s-ok-err", "");
+  });
+  document.getElementById("s-port").addEventListener("blur", function(){ fixUrl(this); });
   wire("useful-form", "useful-note", "Thanks. That tells us what to build next.", function(data, e){
     var btn = e.submitter;
     data.vote = btn && btn.value ? btn.value : "yes";
     data.card = currentCard;
   });
   wire("report-form", "report-note", "You're on the list for Monday.");
-  wire("story-form", "story-note", "Thanks. Tony reviews every story before it goes live.");
+  wire("story-form", "story-note", "Thanks. Tony reviews every story before it goes live.", null, validateStory);
   wire("stuck-form", "stuck-note", "Got it. Thanks for telling us.");
 
   /* ---------- initial state ---------- */
