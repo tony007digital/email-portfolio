@@ -24,6 +24,13 @@
     .wrapper { width: 100% !important; }
     .stack { display: block !important; width: 100% !important; }
   }
+  /* Test 13B only: hold white text and the dark fallback colour in dark mode */
+  @media (prefers-color-scheme: dark) {
+    .t13-protect-bg { background-color: #0b3a4d !important; }
+    .t13-protect-text { color: #ffffff !important; }
+  }
+  [data-ogsc] .t13-protect-text { color: #ffffff !important; }
+  [data-ogsb] .t13-protect-bg { background-color: #0b3a4d !important; }
 </style>
 </head>
 <body style="margin:0; padding:0; background-color:#f4f4f4;">
@@ -213,6 +220,46 @@ Outlook stress test. Each block isolates one known failure mode.
         <span style="font-family:Arial,sans-serif; font-size:14px; line-height:20px; color:#666666;">Mid-grey text set to #666666. Watch what dark mode does to it.</span>
       </td></tr>
     </table>
+  </td></tr>
+
+  <!-- ============================================= -->
+  <tr><td class="label">TEST 13 &mdash; dark mode: white text over a background image</td></tr>
+  <tr><td class="note">Live white HTML text over a CSS background-image, with VML so classic Outlook shows the image too. Dark mode inverts text and background colours but leaves the image alone, so white text can be turned dark over an image that stayed the same. 13A has no protection. 13B adds a dark fallback colour and dark mode rules that hold the text white. With dark mode on, the text in both should stay white and readable. If 13A goes dark and 13B holds, the rules are doing their job.</td></tr>
+  <tr><td style="padding:0 16px 8px 16px;">
+    <div style="background-color:#1a5f7a;">
+    <!--[if mso]>
+    <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:568px;height:120px;">
+      <v:fill type="frame" src="https://tony007digital.github.io/email-portfolio/outlook-stress-test/bg.png" color="#1a5f7a" />
+      <v:textbox inset="0,0,0,0">
+    <![endif]-->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr><td height="120" style="background-color:#1a5f7a; background-image:url('https://tony007digital.github.io/email-portfolio/outlook-stress-test/bg.png'); background-size:cover; background-position:center; text-align:center; padding:0 16px;">
+          <span style="font-family:Arial,sans-serif; font-size:16px; line-height:24px; color:#ffffff; font-weight:bold;">13A. No protection. This text should stay white.</span>
+        </td></tr>
+      </table>
+    <!--[if mso]>
+      </v:textbox>
+    </v:rect>
+    <![endif]-->
+    </div>
+  </td></tr>
+  <tr><td style="padding:0 16px 24px 16px;">
+    <div class="t13-protect-bg" style="background-color:#0b3a4d;">
+    <!--[if mso]>
+    <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:568px;height:120px;">
+      <v:fill type="frame" src="https://tony007digital.github.io/email-portfolio/outlook-stress-test/bg.png" color="#0b3a4d" />
+      <v:textbox inset="0,0,0,0">
+    <![endif]-->
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr><td class="t13-protect-bg" height="120" style="background-color:#0b3a4d; background-image:url('https://tony007digital.github.io/email-portfolio/outlook-stress-test/bg.png'); background-size:cover; background-position:center; text-align:center; padding:0 16px;">
+          <span class="t13-protect-text" style="font-family:Arial,sans-serif; font-size:16px; line-height:24px; color:#ffffff; font-weight:bold;">13B. Protected. This text should stay white.</span>
+        </td></tr>
+      </table>
+    <!--[if mso]>
+      </v:textbox>
+    </v:rect>
+    <![endif]-->
+    </div>
   </td></tr>
 
   <tr><td style="padding:0 16px 24px 16px; font-family:Arial,sans-serif; font-size:11px; line-height:16px; color:#888888;">
