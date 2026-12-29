@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klaviyo Email Template: Year-End Match Appeal | Tony Lucio</title>
+<meta name="description" content="A fundraising email coded as a Klaviyo hybrid template. The letter is set up as an editable block, and the gift amounts change to match what each donor gave last time.">
+<style>
+  :root {
+    --bg: #1a1f2b;
+    --card: #232a3a;
+    --card-border: #2f3849;
+    --text: #d4d8e0;
+    --text-dim: #8b93a3;
+    --accent: #5eb8ac;
+    --accent-dim: #3f7d75;
+    --mono: ui-monospace, 'SF Mono', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  main { max-width:760px; margin:0 auto; padding:40px 24px 80px; }
+  a { color:var(--accent); }
+  h1 { font-family:var(--mono); font-size:22px; font-weight:600; margin:22px 0 10px; }
+  h2 { font-family:var(--mono); font-size:16px; font-weight:600; margin:44px 0 12px; }
+  p { margin:0 0 12px; max-width:62ch; }
+  .dim { color:var(--text-dim); font-size:14.5px; }
+  .bar { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 14px; }
+  .btn { display:inline-block; font-family:var(--mono); font-size:13px; line-height:1.4; text-decoration:none; padding:12px 16px; border-radius:5px; border:1px solid var(--card-border); color:var(--text); background:transparent; cursor:pointer; }
+  .btn:hover { border-color:var(--accent); }
+  .btn[aria-pressed="true"], .btn.main { background:var(--accent); border-color:var(--accent); color:var(--bg); font-weight:600; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .stage { background:#fff; border-radius:8px; overflow:hidden; margin:0 auto; }
+  .stage iframe { border:0; display:block; transform-origin:0 0; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th,td { text-align:left; vertical-align:top; padding:11px 12px 11px 0; border-bottom:1px solid var(--card-border); }
+  th { font-weight:600; width:42%; } td { color:var(--text-dim); }
+  pre { background:#141822; border:1px solid var(--card-border); border-radius:8px; padding:16px; margin:0; max-height:460px; overflow:auto; font:12.5px/1.6 var(--mono); color:var(--text-dim); }
+  .same a { margin-right:12px; }
+  mark { background:none; color:var(--accent); }
+</style>
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zfp4d404f9");
+</script>
+</head>
+<body>
+<main>
+  <a href="../">All samples</a>
+  <h1>Klaviyo Email Template: Year-End Match Appeal</h1>
+  <p>A fundraising email coded as a Klaviyo hybrid template. The letter is set up as an editable block, and the gift amounts change to match what each donor gave last time.</p>
+  <p class="dim">Sample work by Tony Lucio, December 2026. Northfield Community Pantry is a fictional organization. The code follows Klaviyo's published syntax, and its logic was checked with two sample donors outside the platform. It hasn't been loaded in Klaviyo yet.</p>
+  <p class="same">Same email in: <a href="../hubspot/">HubSpot</a> <a href="../braze/">Braze</a> <a href="../ampscript/">Marketing Cloud</a></p>
+
+  <h2>The email</h2>
+  <p class="dim" id="who">Pick a donor to see the gift amounts change.</p>
+  <div class="bar" role="group" aria-label="Sample donor">
+    <button class="btn" type="button" data-f="email.html" aria-pressed="true">New donor</button>
+    <button class="btn" type="button" data-f="email-major.html" aria-pressed="false">Alex, last gave $250</button>
+  </div>
+  <div class="bar" role="group" aria-label="Preview size">
+    <button class="btn" type="button" data-w="650" aria-pressed="true">Desktop</button>
+    <button class="btn" type="button" data-w="375" aria-pressed="false">Phone</button>
+  </div>
+  <div class="stage"><iframe src="email.html" title="Rendered email: Your gift is doubled until December 31" scrolling="no"></iframe></div>
+
+  <h2>What the code does</h2>
+  <table><tr><th scope="row">Greeting</th><td>First name, or "Friend" if it's missing</td></tr><tr><th scope="row">Gift amounts</th><td>$35, $70 and $140, or $100, $250 and $500 for anyone who last gave $100 or more</td></tr><tr><th scope="row">Letter</th><td>Marked as an editable region for the drag and drop editor</td></tr><tr><th scope="row">Footer</th><td>Organization name and address, preferences and unsubscribe links</td></tr></table>
+
+  <h2>The code</h2>
+  <div class="bar"><button class="btn main" type="button" id="copy">Copy code</button><a class="btn" href="https://github.com/tony007digital/email-portfolio/blob/main/klaviyo/template.html">View on GitHub</a></div>
+  <p class="dim">Klaviyo code is highlighted.</p>
+  <pre tabindex="0" aria-label="Template code"><code id="code"><mark>{% comment %}</mark>
+  Year-End Match Appeal. Sample by Tony Lucio, fictional nonprofit.
+  Profile property used: Last Gift Amount (number, can be missing)
+<mark>{% endcomment %}</mark>
+&lt;!DOCTYPE html PUBLIC &quot;-//W3C//DTD XHTML 1.0 Transitional//EN&quot; &quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot;&gt;
+&lt;head&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta content=&quot;telephone=no&quot; name=&quot;format-detection&quot;&gt;
+    &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;!--[if mso]&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot; /&gt;   
+    &lt;![endif]--&gt;
+    &lt;!--[if gte mso 9]&gt;
+        &lt;style&gt;
+            sup { font-size: 100% !important; }
+        &lt;/style&gt; 
+    &lt;![endif]--&gt;
+    &lt;!--[if gte mso 9]&gt;&lt;xml&gt;
+    &lt;o:OfficeDocumentSettings&gt;  
+    &lt;o:AllowPNG/&gt;
+    &lt;o:PixelsPerInch&gt;96&lt;/o:PixelsPerInch&gt;
+    &lt;/o:OfficeDocumentSettings&gt;
+    &lt;/xml&gt;&lt;![endif]--&gt;
+    &lt;title&gt;Your gift is doubled until December 31&lt;/title&gt;
+    &lt;style type=&quot;text/css&quot;&gt;
+        /*    Outlook.com fixes*/
+        .ExternalClass {
+            width: 100%;
+        }
+        .ExternalClass,
+        .ExternalClass font,
+        .ExternalClass td {
+            line-height: 100%;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+            /*    fixes resize in iOS*/
+            -ms-text-size-adjust: 100%;
+            /*    fixes resize in Windows Mobile */
+            -webkit-font-smoothing: antialiased;
+            font-family: arial, sans-serif;
+            font-weight: normal;
+            font-size: 16px;
+        }
+        body.outlook img {
+            width: auto !important;
+            max-width: none !important;
+        }
+        ul,
+        li {
+            padding: 0;
+        }
+        a {
+            color: inherit;
+            font-size: inherit;
+        }
+        a:link {
+            color: #333333;
+        }
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+        table td {
+            border-collapse: collapse;
+        }
+        table {
+            border-collapse: collapse;
+            mso-table-lspace: 0px;
+            mso-table-rspace: 0px;
+        }
+        td,
+        a,
+        span {
+            border-collapse: collapse;
+        }
+        sup {
+            font-size: 60%;
+            line-height: 55%;
+            vertical-align: 160%;
+            white-space: nowrap;
+        }
+        .reflink {
+            color: #666666;
+            color: #666666 !important;
+            text-decoration: none !important;
+        }
+        .contact a {
+            color: #666666 !important;
+            text-decoration: none !important;
+        }
+        /* use when outlook is turning links a different color */
+        span.MsoHyperlink,
+        span.MsoHyperlink a {
+            mso-style-priority: 100 !important;
+            color: #1d5c4d;
+            color: #1d5c4d !important;
+            text-decoration: underline;
+            text-decoration: underline !important;
+        }
+        span.MsoHyperlinkW,
+        span.MsoHyperlinkW a {
+            mso-style-priority: 100 !important;
+            color: #FFFFFF;
+            color: #FFFFFF !important;
+            text-decoration: none;
+            text-decoration: none !important;
+        }
+        a:link {
+            color: #666666;
+            text-decoration: none !important;
+        }
+        /* gmail fix when things blue */
+        u+#body a {
+            color: inherit;
+            text-decoration: none;
+            font-size: inherit;
+            font-family: inherit;
+            font-weight: inherit;
+            line-height: inherit;
+        }
+        /* for a button with an image */
+        .chevron {
+            display: inline-block;
+            font-size: 12px;
+            color: #000000;
+            line-height: 44px;
+            padding-left: 20px;
+            vertical-align: middle;
+        }
+        /* if outlook is lowering a superscript add this */
+        .raiseUp {
+            mso-text-raise: 40% !important;
+        }
+        .showMobile {
+            max-height: 0;
+            /* Gmail*/
+            display: none;
+            /* Generic*/
+            mso-hide: all;
+            /* Outlook clients*/
+            overflow: hidden;
+            /* Generic */
+            /* font-size:0;  Be careful with this one, only use if absolutely required */
+        }
+        @media only screen and (max-width: 480px) {
+            .mobile380 {
+                width: 375px !important;
+                min-width: 375px !important;
+            }
+            .noBord {
+                border: none !important;
+            }
+            .mobileMax {
+                display: table !important;
+                width: 100% !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .mobileMaxcenter {
+                display: table !important;
+                width: 100% !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                text-align: center !important;
+            }
+            .imgMax {
+                width: 100% !important;
+                height: auto !important;
+                max-height: none !important;
+            }
+            .padd0 {
+                padding: 0 !important;
+            }
+            .padd10 {
+                padding: 10px !important;
+            }
+            .padd25 {
+                padding: 10px 25px !important;
+            }
+            .font18 {
+                font-size: 18px !important;
+                line-height: 22px !important;
+            }
+            .mobileHide {
+                display: none !important;
+                font-size: 0 !important;
+                max-height: 0 !important;
+                line-height: 0 !important;
+                mso-hide: all !important;
+                padding: 0 10px !important;
+            }
+            .mobileShow {
+                display: block !important;
+                font-size: auto !important;
+                max-height: none !important;
+                line-height: auto !important;
+            }
+            .textCenter {
+                text-align: center !important;
+            }
+            .linktable {
+                width: 100% !important;
+            }
+            .hideMobile {
+                display: none;
+                /* Generic*/
+                mso-hide: all;
+                /* Outlook clients*/
+                overflow: hidden;
+                /* Generic */
+                /* font-size:0;  Be careful with this one, only use if absolutely required */
+            }
+            .showMobile {
+                max-height: auto;
+                /* Gmail*/
+                display: inherit;
+                /* Generic*/
+                mso-hide: none;
+                /* Outlook clients*/
+                overflow: visible;
+                /* Generic */
+            }
+            .mobileHalf {
+                width: 155px !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .btnLine {
+                width: 20px !important;
+                display: inline-block !important;
+            }
+            .btnWidth {
+                width: 182px !important;
+                font-size: 10px !important;
+            }
+            .btnLogo {
+                padding: 13px 0 0 15px !important;
+            }
+            .middleHeader {
+                padding: 2px !important;
+                width: 43px !important;
+            }
+            .askCell {
+                display: block !important;
+                width: 100% !important;
+                padding: 0 0 10px 0 !important;
+            }
+            .footNarrow {
+                width: 273px !important;
+                max-width: 273px !important;
+            }
+            .footerText {
+                line-height: 16px !important;
+                width: 100% !important;
+            }
+            .footLogo {
+                width: 100% !important;
+            }
+            .experienceSection {
+                padding: 15px 0 15px 0 !important;
+                text-align: center !important;
+            }
+            .experienceText {
+                padding: 27px 0 17px 25px !important;
+                text-align: left !important;
+                line-height: 28px !important;
+            }
+            .mobleExperienceText {
+                width: 95% !important;
+                padding: 0px 0 0px 0 !important;
+            }
+            .mobilePad {
+                padding: 15px 0 15px 0 !important;
+            }
+            .mobileFace {
+                width: 50% !important;
+                display: table !important;
+            }
+            .mobileMicrophone {
+                font-size: 30px !important;
+                line-height: 28px !important;
+            }
+            .mobileExperience {
+                padding: 0 16px 0 !important;
+            }
+            .joinNetworkPad {
+                padding: 20px 21px 20px !important;
+            }
+            .footerWidth {
+                width: 100% !important;
+            }
+            .headerclass160 {
+                width: 160px !important;
+            }
+        }
+    &lt;/style&gt;
+    &lt;!--[if mso]&gt;
+&lt;style type=&quot;text/css&quot;&gt;
+.fallback-text {font-family: Arial, sans-serif !important;}
+&lt;/style&gt;
+&lt;![endif]--&gt;
+&lt;/head&gt;
+&lt;body style=&quot;margin:0 auto; height:100%; background-color:#ffffff;&quot;&gt;
+    &lt;!-- Preheader: shows next to the subject line in the inbox --&gt;
+    &lt;div style=&quot;display:none; font-size:1px; color:#ffffff; line-height:1px; max-height:0px; max-width:0px; opacity:0; overflow:hidden; mso-hide:all;&quot;&gt;A neighbor is matching every gift, dollar for dollar, through midnight December 31.&amp;#847;&amp;zwnj;&amp;nbsp;&amp;#847;&amp;zwnj;&amp;nbsp;&amp;#847;&amp;zwnj;&amp;nbsp;&amp;#847;&amp;zwnj;&amp;nbsp;&amp;#847;&amp;zwnj;&amp;nbsp;&amp;#847;&amp;zwnj;&amp;nbsp;&amp;#847;&amp;zwnj;&amp;nbsp;&amp;#847;&amp;zwnj;&amp;nbsp;&amp;#847;&amp;zwnj;&amp;nbsp;&amp;#847;&amp;zwnj;&amp;nbsp;&lt;/div&gt;
+    &lt;table width=&quot;100%&quot; class=&quot;mobile380&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; bgcolor=&quot;#ffffff&quot; align=&quot;center&quot; style=&quot;width:100%; min-width:650px;&quot;&gt;
+        &lt;!-- HEADER: logo left, donate button right --&gt;
+        &lt;tr&gt;
+            &lt;td width=&quot;100%&quot; class=&quot;mobile380&quot; align=&quot;center&quot; valign=&quot;top&quot; style=&quot;padding:0;&quot;&gt;
+                &lt;table width=&quot;600&quot; class=&quot;mobile380&quot; bgcolor=&quot;#fbf4e8&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; align=&quot;center&quot; role=&quot;presentation&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td width=&quot;340&quot; class=&quot;headerclass160&quot; align=&quot;left&quot; valign=&quot;middle&quot; style=&quot;padding:14px 10px 14px 16px;&quot;&gt;
+                            &lt;a href=&quot;https://example.org/&quot; target=&quot;_blank&quot;&gt;&lt;img src=&quot;https://tony007digital.github.io/email-portfolio/fundraising/images/logo.png&quot; width=&quot;180&quot; border=&quot;0&quot; alt=&quot;Northfield Community Pantry&quot; style=&quot;display:block; font-size:14px; font-weight:bold; color:#1d5c4d; font-family:Arial, sans-serif;&quot; /&gt;&lt;/a&gt;
+                        &lt;/td&gt;
+                        &lt;td width=&quot;260&quot; align=&quot;right&quot; valign=&quot;middle&quot; style=&quot;padding:14px 16px 14px 0;&quot;&gt;
+                            &lt;!--[if mso]&gt;
+                            &lt;v:roundrect xmlns:v=&quot;urn:schemas-microsoft-com:vml&quot; xmlns:w=&quot;urn:schemas-microsoft-com:office:word&quot; href=&quot;https://example.org/donate?src=header&quot; style=&quot;height:40px;v-text-anchor:middle;width:130px;&quot; arcsize=&quot;50%&quot; stroke=&quot;f&quot; fillcolor=&quot;#e8772e&quot;&gt;
+                            &lt;w:anchorlock/&gt;
+                            &lt;center style=&quot;color:#ffffff;font-family:Arial, sans-serif;font-size:15px;font-weight:bold;&quot;&gt;Donate&lt;/center&gt;
+                            &lt;/v:roundrect&gt;
+                            &lt;![endif]--&gt;
+                            &lt;!--[if !mso]&gt;&lt;!--&gt;
+                            &lt;a href=&quot;https://example.org/donate?src=header&quot; target=&quot;_blank&quot; style=&quot;display:inline-block; background-color:#e8772e; border-radius:40px; color:#ffffff; font-family:Arial, sans-serif; font-size:15px; font-weight:bold; line-height:40px; text-align:center; text-decoration:none; width:130px; -webkit-text-size-adjust:none;&quot;&gt;Donate&lt;/a&gt;
+                            &lt;!--&lt;![endif]--&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;!-- HERO: desktop and mobile versions swap at 480px --&gt;
+        &lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                &lt;table width=&quot;600&quot; class=&quot;hideMobile&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; role=&quot;presentation&quot; style=&quot;border-top:5px solid #e8772e;&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td class=&quot;hideMobile&quot; align=&quot;center&quot; valign=&quot;top&quot;&gt;&lt;img class=&quot;imgMax&quot; src=&quot;https://tony007digital.github.io/email-portfolio/fundraising/images/hero-d.png&quot; width=&quot;600&quot; border=&quot;0&quot; alt=&quot;A crate of fresh bread, apples, greens and carrots with a heart on the label.&quot; style=&quot;display:block; font-size:14px; color:#333333;&quot; /&gt;&lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+                &lt;table width=&quot;100%&quot; class=&quot;showMobile&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; role=&quot;presentation&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td class=&quot;showMobile&quot; align=&quot;center&quot; valign=&quot;top&quot; style=&quot;border-top:5px solid #e8772e;&quot;&gt;&lt;img class=&quot;imgMax&quot; src=&quot;https://tony007digital.github.io/email-portfolio/fundraising/images/hero-m.png&quot; width=&quot;600&quot; border=&quot;0&quot; alt=&quot;A crate of fresh bread, apples, greens and carrots with a heart on the label.&quot; style=&quot;display:inline-block; font-size:14px; color:#333333;&quot; /&gt;&lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;!-- HEADLINE + LETTER --&gt;
+        &lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                &lt;table width=&quot;600&quot; class=&quot;mobile380&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; role=&quot;presentation&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; valign=&quot;top&quot; style=&quot;font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; color:#1d5c4d; font-size:30px; line-height:34px; font-weight:bold; text-align:center; padding:26px 30px 10px;&quot;&gt;
+                            &lt;center&gt;Your gift is doubled until December&amp;nbsp;31&lt;/center&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;left&quot; valign=&quot;top&quot; style=&quot;color:#222222; font-size:17px; line-height:25px; font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; padding:14px 40px 0;&quot; class=&quot;padd25&quot;&gt;Dear <mark>{{ first_name|default:&#x27;Friend&#x27; }}</mark>,&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td <mark>data-klaviyo-region=&quot;true&quot;</mark> <mark>data-klaviyo-region-width-pixels=&quot;520&quot;</mark> align=&quot;left&quot; valign=&quot;top&quot; style=&quot;color:#222222; font-size:17px; line-height:25px; font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; padding:0 40px;&quot; class=&quot;padd25&quot;&gt;
+                            &lt;div class=&quot;klaviyo-block klaviyo-text-block&quot;&gt;
+                            &lt;p style=&quot;margin:14px 0 0;&quot;&gt;This winter, more families in Northfield are choosing between groceries and rent. Last month we served 1,240 households, our busiest month on record.&lt;/p&gt;
+                            &lt;p style=&quot;margin:14px 0 0;&quot;&gt;Here&#x27;s the good news: a longtime neighbor will match every gift, dollar for dollar, up to $60,000. &lt;strong&gt;Give by midnight December&amp;nbsp;31 and your gift does twice the&amp;nbsp;good.&lt;/strong&gt;&lt;/p&gt;
+                            &lt;/div&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;!-- ASK STRING: three amounts + other. Each link pre-fills the donation form. Stacks on mobile. --&gt;
+        &lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot; style=&quot;padding:24px 0 6px;&quot;&gt;
+                &lt;table width=&quot;600&quot; class=&quot;mobile380&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; role=&quot;presentation&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; style=&quot;padding:0 30px;&quot; class=&quot;padd25&quot;&gt;
+                            <mark>{% if person|lookup:&#x27;Last Gift Amount&#x27; &gt;= 100 %}</mark>
+                            &lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; role=&quot;presentation&quot;&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;askCell&quot; width=&quot;25%&quot; align=&quot;center&quot; style=&quot;padding:0 5px;&quot;&gt;
+                                        &lt;a href=&quot;https://example.org/donate?amount=100&amp;amp;src=email&quot; target=&quot;_blank&quot; style=&quot;display:block; border:2px solid #1d5c4d; border-radius:8px; color:#1d5c4d; font-family:Arial, sans-serif; font-size:20px; font-weight:bold; line-height:50px; text-align:center; text-decoration:none;&quot;&gt;$100&lt;/a&gt;
+                                    &lt;/td&gt;
+                                    &lt;td class=&quot;askCell&quot; width=&quot;25%&quot; align=&quot;center&quot; style=&quot;padding:0 5px;&quot;&gt;
+                                        &lt;a href=&quot;https://example.org/donate?amount=250&amp;amp;src=email&quot; target=&quot;_blank&quot; style=&quot;display:block; background-color:#1d5c4d; border:2px solid #1d5c4d; border-radius:8px; color:#ffffff; font-family:Arial, sans-serif; font-size:20px; font-weight:bold; line-height:50px; text-align:center; text-decoration:none;&quot;&gt;$250&lt;/a&gt;
+                                    &lt;/td&gt;
+                                    &lt;td class=&quot;askCell&quot; width=&quot;25%&quot; align=&quot;center&quot; style=&quot;padding:0 5px;&quot;&gt;
+                                        &lt;a href=&quot;https://example.org/donate?amount=500&amp;amp;src=email&quot; target=&quot;_blank&quot; style=&quot;display:block; border:2px solid #1d5c4d; border-radius:8px; color:#1d5c4d; font-family:Arial, sans-serif; font-size:20px; font-weight:bold; line-height:50px; text-align:center; text-decoration:none;&quot;&gt;$500&lt;/a&gt;
+                                    &lt;/td&gt;
+                                    &lt;td class=&quot;askCell&quot; width=&quot;25%&quot; align=&quot;center&quot; style=&quot;padding:0 5px;&quot;&gt;
+                                        &lt;a href=&quot;https://example.org/donate?src=email&quot; target=&quot;_blank&quot; style=&quot;display:block; border:2px solid #1d5c4d; border-radius:8px; color:#1d5c4d; font-family:Arial, sans-serif; font-size:16px; font-weight:bold; line-height:50px; text-align:center; text-decoration:none;&quot;&gt;Other&lt;/a&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+                            <mark>{% else %}</mark>
+                            &lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; role=&quot;presentation&quot;&gt;
+                                &lt;tr&gt;
+                                    &lt;td class=&quot;askCell&quot; width=&quot;25%&quot; align=&quot;center&quot; style=&quot;padding:0 5px;&quot;&gt;
+                                        &lt;a href=&quot;https://example.org/donate?amount=35&amp;amp;src=email&quot; target=&quot;_blank&quot; style=&quot;display:block; border:2px solid #1d5c4d; border-radius:8px; color:#1d5c4d; font-family:Arial, sans-serif; font-size:20px; font-weight:bold; line-height:50px; text-align:center; text-decoration:none;&quot;&gt;$35&lt;/a&gt;
+                                    &lt;/td&gt;
+                                    &lt;td class=&quot;askCell&quot; width=&quot;25%&quot; align=&quot;center&quot; style=&quot;padding:0 5px;&quot;&gt;
+                                        &lt;a href=&quot;https://example.org/donate?amount=70&amp;amp;src=email&quot; target=&quot;_blank&quot; style=&quot;display:block; background-color:#1d5c4d; border:2px solid #1d5c4d; border-radius:8px; color:#ffffff; font-family:Arial, sans-serif; font-size:20px; font-weight:bold; line-height:50px; text-align:center; text-decoration:none;&quot;&gt;$70&lt;/a&gt;
+                                    &lt;/td&gt;
+                                    &lt;td class=&quot;askCell&quot; width=&quot;25%&quot; align=&quot;center&quot; style=&quot;padding:0 5px;&quot;&gt;
+                                        &lt;a href=&quot;https://example.org/donate?amount=140&amp;amp;src=email&quot; target=&quot;_blank&quot; style=&quot;display:block; border:2px solid #1d5c4d; border-radius:8px; color:#1d5c4d; font-family:Arial, sans-serif; font-size:20px; font-weight:bold; line-height:50px; text-align:center; text-decoration:none;&quot;&gt;$140&lt;/a&gt;
+                                    &lt;/td&gt;
+                                    &lt;td class=&quot;askCell&quot; width=&quot;25%&quot; align=&quot;center&quot; style=&quot;padding:0 5px;&quot;&gt;
+                                        &lt;a href=&quot;https://example.org/donate?src=email&quot; target=&quot;_blank&quot; style=&quot;display:block; border:2px solid #1d5c4d; border-radius:8px; color:#1d5c4d; font-family:Arial, sans-serif; font-size:16px; font-weight:bold; line-height:50px; text-align:center; text-decoration:none;&quot;&gt;Other&lt;/a&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+                            <mark>{% endif %}</mark>
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; style=&quot;color:#555555; font-size:14px; line-height:20px; font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; padding:12px 30px 0;&quot;&gt;<mark>{% if person|lookup:&#x27;Last Gift Amount&#x27; &gt;= 100 %}</mark>Most popular: $250 becomes $500 with the match.<mark>{% else %}</mark>Most popular: $70 becomes $140 with the match.<mark>{% endif %}</mark>&lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;!-- MAIN CTA: bulletproof button --&gt;
+        &lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot; style=&quot;padding:18px 0 8px;&quot;&gt;
+                &lt;!--[if mso]&gt;
+                &lt;v:roundrect xmlns:v=&quot;urn:schemas-microsoft-com:vml&quot; xmlns:w=&quot;urn:schemas-microsoft-com:office:word&quot; href=&quot;https://example.org/donate?src=email-cta&quot; style=&quot;height:54px;v-text-anchor:middle;width:300px;&quot; arcsize=&quot;50%&quot; stroke=&quot;f&quot; fillcolor=&quot;#e8772e&quot;&gt;
+                &lt;w:anchorlock/&gt;
+                &lt;center style=&quot;color:#ffffff;font-family:Arial, sans-serif;font-size:18px;font-weight:bold;&quot;&gt;Double my gift&lt;/center&gt;
+                &lt;/v:roundrect&gt;
+                &lt;![endif]--&gt;
+                &lt;!--[if !mso]&gt;&lt;!--&gt;
+                &lt;a href=&quot;https://example.org/donate?src=email-cta&quot; target=&quot;_blank&quot; style=&quot;display:inline-block; background-color:#e8772e; border-radius:40px; color:#ffffff; font-family:Arial, sans-serif; font-size:18px; font-weight:bold; line-height:54px; text-align:center; text-decoration:none; width:300px; -webkit-text-size-adjust:none;&quot;&gt;Double my gift&lt;/a&gt;
+                &lt;!--&lt;![endif]--&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;!-- MATCH PROGRESS BAR: two cells sized to the percent raised --&gt;
+        &lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot; style=&quot;padding:22px 0 26px;&quot;&gt;
+                &lt;table width=&quot;600&quot; class=&quot;mobile380&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; role=&quot;presentation&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;left&quot; style=&quot;color:#1d5c4d; font-size:15px; line-height:20px; font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; font-weight:bold; padding:0 40px 8px;&quot; class=&quot;padd25&quot;&gt;$41,250 of the $60,000 match unlocked&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; style=&quot;padding:0 40px;&quot; class=&quot;padd25&quot;&gt;
+                            &lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; role=&quot;presentation&quot; style=&quot;border-radius:8px;&quot;&gt;
+                                &lt;tr&gt;
+                                    &lt;td width=&quot;69%&quot; height=&quot;16&quot; bgcolor=&quot;#e8772e&quot; style=&quot;font-size:0; line-height:16px; mso-line-height-rule:exactly; border-radius:8px 0 0 8px;&quot;&gt;&amp;nbsp;&lt;/td&gt;
+                                    &lt;td width=&quot;31%&quot; height=&quot;16&quot; bgcolor=&quot;#dcebe3&quot; style=&quot;font-size:0; line-height:16px; mso-line-height-rule:exactly; border-radius:0 8px 8px 0;&quot;&gt;&amp;nbsp;&lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;!-- IMPACT: two columns on desktop, stacked on mobile (hybrid layout with Outlook ghost table) --&gt;
+        &lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                &lt;table width=&quot;600&quot; class=&quot;mobile380&quot; border=&quot;0&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; role=&quot;presentation&quot; bgcolor=&quot;#fbf4e8&quot; style=&quot;border-top:5px solid #1d5c4d;&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; style=&quot;padding:8px 0 22px;&quot;&gt;
+                            &lt;!--[if (gte mso 9)|(IE)]&gt;
+                            &lt;table border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;&lt;tr&gt;&lt;td width=&quot;290&quot; valign=&quot;top&quot;&gt;
+                            &lt;![endif]--&gt;
+                            &lt;table class=&quot;mobleExperienceText&quot; width=&quot;290&quot; align=&quot;left&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;display:inline-block; vertical-align:top;&quot;&gt;
+                                &lt;tr&gt;
+                                    &lt;td align=&quot;left&quot; style=&quot;color:#1d5c4d; font-size:24px; line-height:29px; font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; font-weight:bold; padding:22px 10px 8px 30px;&quot; class=&quot;padd25&quot;&gt;What your gift provides&lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td align=&quot;left&quot; style=&quot;color:#222222; font-size:16px; line-height:23px; font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; padding:6px 10px 0 30px;&quot; class=&quot;padd25&quot;&gt;&lt;strong style=&quot;color:#e8772e;&quot;&gt;$35&lt;/strong&gt; stocks a family&#x27;s pantry shelf with staples for a week.&lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td align=&quot;left&quot; style=&quot;color:#222222; font-size:16px; line-height:23px; font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; padding:12px 10px 0 30px;&quot; class=&quot;padd25&quot;&gt;&lt;strong style=&quot;color:#e8772e;&quot;&gt;$70&lt;/strong&gt; adds fresh produce and protein for two weeks.&lt;/td&gt;
+                                &lt;/tr&gt;
+                                &lt;tr&gt;
+                                    &lt;td align=&quot;left&quot; style=&quot;color:#222222; font-size:16px; line-height:23px; font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; padding:12px 10px 0 30px;&quot; class=&quot;padd25&quot;&gt;&lt;strong style=&quot;color:#e8772e;&quot;&gt;$140&lt;/strong&gt; covers a holiday meal box for a family of five.&lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+                            &lt;!--[if (gte mso 9)|(IE)]&gt;
+                            &lt;/td&gt;&lt;td width=&quot;290&quot; valign=&quot;top&quot;&gt;
+                            &lt;![endif]--&gt;
+                            &lt;table class=&quot;mobleExperienceText&quot; width=&quot;290&quot; align=&quot;right&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;display:inline-block; vertical-align:top;&quot;&gt;
+                                &lt;tr&gt;
+                                    &lt;td align=&quot;left&quot; style=&quot;padding:28px 30px 0 10px;&quot; class=&quot;padd25&quot;&gt;
+                                        &lt;table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; role=&quot;presentation&quot; bgcolor=&quot;#ffffff&quot; style=&quot;border-left:5px solid #e8772e;&quot;&gt;
+                                            &lt;tr&gt;
+                                                &lt;td align=&quot;left&quot; style=&quot;color:#222222; font-size:17px; line-height:25px; font-family:Georgia, &#x27;Times New Roman&#x27;, serif; font-style:italic; padding:16px 16px 8px;&quot;&gt;&amp;ldquo;When my hours got cut, the pantry meant my kids didn&#x27;t notice. Now I volunteer on Saturdays.&amp;rdquo;&lt;/td&gt;
+                                            &lt;/tr&gt;
+                                            &lt;tr&gt;
+                                                &lt;td align=&quot;left&quot; style=&quot;color:#1d5c4d; font-size:14px; line-height:20px; font-family:Arial, sans-serif; font-weight:bold; padding:0 16px 16px;&quot;&gt;Maria, Northfield parent&lt;/td&gt;
+                                            &lt;/tr&gt;
+                                        &lt;/table&gt;
+                                    &lt;/td&gt;
+                                &lt;/tr&gt;
+                            &lt;/table&gt;
+                            &lt;!--[if (gte mso 9)|(IE)]&gt;
+                            &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+                            &lt;![endif]--&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;!-- SIGN-OFF + P.S. --&gt;
+        &lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                &lt;table width=&quot;600&quot; class=&quot;mobile380&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; role=&quot;presentation&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;left&quot; valign=&quot;top&quot; style=&quot;color:#222222; font-size:17px; line-height:25px; font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; padding:26px 40px 0;&quot; class=&quot;padd25&quot;&gt;With gratitude,&lt;br /&gt;&lt;strong&gt;Jordan Ellis&lt;/strong&gt;&lt;br /&gt;Executive Director, Northfield Community Pantry&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;left&quot; valign=&quot;top&quot; style=&quot;color:#222222; font-size:17px; line-height:25px; font-family:&#x27;Century Gothic&#x27;, Helvetica, Arial, sans-serif; padding:18px 40px 28px;&quot; class=&quot;padd25&quot;&gt;&lt;strong&gt;P.S.&lt;/strong&gt; The match ends at midnight on December 31. &lt;a href=&quot;https://example.org/donate?src=email-ps&quot; target=&quot;_blank&quot; style=&quot;color:#1d5c4d; font-weight:bold; text-decoration:underline;&quot;&gt;Give now and your gift is&amp;nbsp;doubled.&lt;/a&gt;&lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;!-- FINE PRINT --&gt;
+        &lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                &lt;table width=&quot;600&quot; class=&quot;mobile380&quot; bgcolor=&quot;#f1f2f2&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; role=&quot;presentation&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;left&quot; valign=&quot;top&quot; style=&quot;color:#555555; font-size:13px; line-height:19px; font-family:Arial, sans-serif; padding:18px 30px 18px;&quot;&gt;Northfield Community Pantry is a 501(c)(3) nonprofit. EIN 00-0000000. Gifts are tax-deductible to the extent allowed by law. No goods or services were provided in exchange for your gift. Matching funds apply to gifts received by 11:59 PM on December&amp;nbsp;31.&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td height=&quot;5&quot; bgcolor=&quot;#e8772e&quot; style=&quot;font-size:0; line-height:5px; mso-line-height-rule:exactly;&quot;&gt;&amp;nbsp;&lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;!-- FOOTER --&gt;
+        &lt;tr&gt;
+            &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+                &lt;table width=&quot;600&quot; class=&quot;mobile380&quot; bgcolor=&quot;#1d5c4d&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; align=&quot;center&quot; role=&quot;presentation&quot;&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; style=&quot;padding:24px 20px 6px;&quot;&gt;&lt;img src=&quot;https://tony007digital.github.io/email-portfolio/fundraising/images/logo-white.png&quot; width=&quot;180&quot; border=&quot;0&quot; alt=&quot;Northfield Community Pantry&quot; style=&quot;display:inline-block; font-size:14px; font-weight:bold; color:#ffffff; font-family:Arial, sans-serif;&quot; /&gt;&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; style=&quot;color:#ffffff; font-size:12px; line-height:18px; font-family:Arial, sans-serif; padding:8px 30px 0;&quot;&gt;<mark>{{ organization.name }}</mark>&lt;br /&gt;<mark>{{ organization.full_address }}</mark>&lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; style=&quot;color:#ffffff; font-size:12px; line-height:18px; font-family:Arial, sans-serif; padding:8px 30px 0;&quot;&gt;
+                            &lt;span class=&quot;MsoHyperlinkW&quot;&gt;&lt;a href=&quot;<mark>{% manage_preferences_link %}</mark>&quot; target=&quot;_blank&quot; style=&quot;color:#ffffff; text-decoration:underline;&quot;&gt;Email preferences&lt;/a&gt;&lt;/span&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;&lt;span class=&quot;MsoHyperlinkW&quot;&gt;&lt;a href=&quot;<mark>{% unsubscribe_link %}</mark>&quot; target=&quot;_blank&quot; style=&quot;color:#ffffff; text-decoration:underline;&quot;&gt;Unsubscribe&lt;/a&gt;&lt;/span&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;&lt;span class=&quot;MsoHyperlinkW&quot;&gt;&lt;a href=&quot;https://example.org/privacy&quot; target=&quot;_blank&quot; style=&quot;color:#ffffff; text-decoration:underline;&quot;&gt;Privacy&lt;/a&gt;&lt;/span&gt;
+                        &lt;/td&gt;
+                    &lt;/tr&gt;
+                    &lt;tr&gt;
+                        &lt;td align=&quot;center&quot; style=&quot;color:#cfe3da; font-size:11px; line-height:16px; font-family:Arial, sans-serif; padding:14px 30px 26px;&quot;&gt;Sample email by Tony Lucio. Northfield Community Pantry is a fictional organization.&lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/table&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/body&gt;&lt;/html&gt;
+</code></pre>
+
+  <h2>Need a Klaviyo email built?</h2>
+  <div class="bar"><a class="btn main" href="https://tonyluciodev.netlify.app/pricing.html">See prices</a><a class="btn" href="mailto:tony007digital@gmail.com?subject=Klaviyo%20email">Email me</a></div>
+</main>
+<script>
+(function () {
+  var f = document.querySelector('iframe'), s = document.querySelector('.stage'), b = [].slice.call(document.querySelectorAll('[data-w]')), w = 650;
+  function fit() {
+    var room = s.parentNode.clientWidth - parseFloat(getComputedStyle(s.parentNode).paddingLeft) * 2, k = Math.min(1, room / w);
+    f.style.width = w + 'px'; f.style.height = '10px';
+    var h = 1800; try { h = f.contentDocument.documentElement.scrollHeight; } catch (e) {}
+    f.style.height = h + 'px'; f.style.transform = 'scale(' + k + ')';
+    s.style.width = w * k + 'px'; s.style.height = h * k + 'px';
+  }
+  function pick(n) { w = n; b.forEach(function (x) { x.setAttribute('aria-pressed', String(+x.dataset.w === n)); }); fit(); }
+  b.forEach(function (x) { x.addEventListener('click', function () { pick(+x.dataset.w); }); });
+  var d = [].slice.call(document.querySelectorAll('[data-f]'));
+  d.forEach(function (x) { x.addEventListener('click', function () {
+    d.forEach(function (y) { y.setAttribute('aria-pressed', String(y === x)); });
+    f.src = x.dataset.f;
+  }); });
+  f.addEventListener('load', fit); window.addEventListener('resize', fit);
+  pick(window.innerWidth < 700 ? 375 : 650);
+  document.getElementById('copy').addEventListener('click', function () {
+    var t = this;
+    navigator.clipboard.writeText(document.getElementById('code').textContent).then(function () { t.textContent = 'Copied'; }, function () { t.textContent = 'Select the code to copy'; });
+    setTimeout(function () { t.textContent = 'Copy code'; }, 2000);
+  });
+})();
+</script>
+</body>
+</html>
