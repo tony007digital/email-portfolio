@@ -12,8 +12,8 @@
     --card-border: #2f3849;
     --text: #d4d8e0;
     --text-dim: #8b93a3;
-    --accent: #5eb8ac;
-    --accent-dim: #3f7d75;
+    --accent: #7fd18b;
+    --accent-dim: #7fd18b;
     --mono: ui-monospace, 'SF Mono', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
     --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }
@@ -36,6 +36,12 @@
   th,td { text-align:left; vertical-align:top; padding:11px 12px 11px 0; border-bottom:1px solid var(--card-border); }
   th { font-weight:600; width:42%; } td { color:var(--text-dim); }
   pre { background:#141822; border:1px solid var(--card-border); border-radius:8px; padding:16px; margin:0; max-height:460px; overflow:auto; font:12.5px/1.6 var(--mono); color:var(--text-dim); }
+  .plat { position:sticky; top:0; z-index:5; background:var(--accent); color:var(--bg); }
+  .plat div { max-width:760px; margin:0 auto; padding:10px 24px; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; }
+  .plat b { font-family:var(--mono); font-size:18px; }
+  .plat span { font-size:14px; }
+  .tag { display:inline-block; font-family:var(--mono); font-size:13px; font-weight:600; background:var(--accent); color:var(--bg); padding:5px 12px; border-radius:5px 5px 0 0; }
+  .stagewrap { margin:0 auto; width:fit-content; max-width:100%; }
   .same a { margin-right:12px; }
   mark { background:none; color:var(--accent); }
 </style>
@@ -48,14 +54,15 @@
 </script>
 </head>
 <body>
+<div class="plat"><div><b>Klaviyo</b><span>Code sample, not loaded in Klaviyo yet</span></div></div>
 <main>
   <a href="../">All samples</a>
   <h1>Klaviyo Email Template: Year-End Match Appeal</h1>
   <p>A fundraising email coded as a Klaviyo hybrid template. The letter is set up as an editable block, and the gift amounts change to match what each donor gave last time.</p>
   <p class="dim">Sample work by Tony Lucio, December 2026. Northfield Community Pantry is a fictional organization. The code follows Klaviyo's published syntax, and its logic was checked with two sample donors outside the platform. It hasn't been loaded in Klaviyo yet.</p>
-  <p class="same">Same email in: <a href="../hubspot/">HubSpot</a> <a href="../braze/">Braze</a> <a href="../ampscript/">Marketing Cloud</a></p>
+  <p class="same">Looking for another platform? <a href="../hubspot/">HubSpot</a> <a href="../braze/">Braze</a> <a href="../ampscript/">Marketing Cloud</a></p>
 
-  <h2>The email</h2>
+  <h2>The Klaviyo email</h2>
   <p class="dim" id="who">Pick a donor to see the gift amounts change.</p>
   <div class="bar" role="group" aria-label="Sample donor">
     <button class="btn" type="button" data-f="email.html" aria-pressed="true">New donor</button>
@@ -65,13 +72,13 @@
     <button class="btn" type="button" data-w="650" aria-pressed="true">Desktop</button>
     <button class="btn" type="button" data-w="375" aria-pressed="false">Phone</button>
   </div>
-  <div class="stage"><iframe src="email.html" title="Rendered email: Your gift is doubled until December 31" scrolling="no"></iframe></div>
+  <div class="stagewrap"><span class="tag">Klaviyo version</span><div class="stage"><iframe src="email.html" title="Rendered email: Your gift is doubled until December 31" scrolling="no"></iframe></div></div>
 
-  <h2>What the code does</h2>
+  <h2>What the Klaviyo code does</h2>
   <table><tr><th scope="row">Greeting</th><td>First name, or "Friend" if it's missing</td></tr><tr><th scope="row">Gift amounts</th><td>$35, $70 and $140, or $100, $250 and $500 for anyone who last gave $100 or more</td></tr><tr><th scope="row">Letter</th><td>Marked as an editable region for the drag and drop editor</td></tr><tr><th scope="row">Footer</th><td>Organization name and address, preferences and unsubscribe links</td></tr></table>
 
-  <h2>The code</h2>
-  <div class="bar"><button class="btn main" type="button" id="copy">Copy code</button><a class="btn" href="https://github.com/tony007digital/email-portfolio/blob/main/klaviyo/template.html">View on GitHub</a></div>
+  <h2>The Klaviyo code</h2>
+  <div class="bar"><button class="btn main" type="button" id="copy">Copy Klaviyo code</button><a class="btn" href="https://github.com/tony007digital/email-portfolio/blob/main/klaviyo/template.html">View on GitHub</a></div>
   <p class="dim">Klaviyo code is highlighted.</p>
   <pre tabindex="0" aria-label="Template code"><code id="code"><mark>{% comment %}</mark>
   Year-End Match Appeal. Sample by Tony Lucio, fictional nonprofit.
@@ -642,7 +649,7 @@
 (function () {
   var f = document.querySelector('iframe'), s = document.querySelector('.stage'), b = [].slice.call(document.querySelectorAll('[data-w]')), w = 650;
   function fit() {
-    var room = s.parentNode.clientWidth - parseFloat(getComputedStyle(s.parentNode).paddingLeft) * 2, k = Math.min(1, room / w);
+    var room = document.querySelector('main').clientWidth - parseFloat(getComputedStyle(document.querySelector('main')).paddingLeft) * 2, k = Math.min(1, room / w);
     f.style.width = w + 'px'; f.style.height = '10px';
     var h = 1800; try { h = f.contentDocument.documentElement.scrollHeight; } catch (e) {}
     f.style.height = h + 'px'; f.style.transform = 'scale(' + k + ')';
@@ -660,7 +667,7 @@
   document.getElementById('copy').addEventListener('click', function () {
     var t = this;
     navigator.clipboard.writeText(document.getElementById('code').textContent).then(function () { t.textContent = 'Copied'; }, function () { t.textContent = 'Select the code to copy'; });
-    setTimeout(function () { t.textContent = 'Copy code'; }, 2000);
+    setTimeout(function () { t.textContent = 'Copy Klaviyo code'; }, 2000);
   });
 })();
 </script>
