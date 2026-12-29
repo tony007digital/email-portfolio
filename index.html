@@ -273,9 +273,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
     </form>
     <form name="report-signup" method="POST" data-netlify="true" id="report-form">
       <input type="hidden" name="form-name" value="report-signup">
-      <label for="report-email" class="small" style="margin:0;font-weight:500">Get next Monday's skills and roles</label>
+      <label for="report-email" class="small" style="margin:0;font-weight:500">Tell me when the hub changes</label>
       <input type="email" id="report-email" name="email" placeholder="you@email.com" required>
-      <button class="btn small" type="submit">Send it to me</button>
+      <button class="btn small" type="submit">Add me</button>
       <span class="note" id="report-note" aria-live="polite"></span>
     </form>
   </section>
@@ -423,10 +423,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 
   var JOBS = {
     remote: [
+      {t:"Marketing Operations Manager", c:"edZOOCation", loc:"Remote, core hours 12 to 5 PM ET", pay:"$140k–$160k", posted:"Dec 24", screens:"Hands-on Klaviyo and Shopify, plus working knowledge of Claude Code", url:"https://to.indeed.com/aa49cncjsl9y"},
       {t:"Lifecycle & Inbound Marketing Manager (SaaS and Consulting Focus)", c:"The Lonely Entrepreneur", loc:"Remote, part-time", pay:"$3k–$7k/mo", posted:"Dec 19", screens:"4+ years hands-on HubSpot, plus 5 to 7 years of B2C digital marketing", url:"https://to.indeed.com/aahjjlvxrpbr"},
       {t:"Lifecycle Marketing/CRM Specialist", c:"Comfrt", loc:"Remote", pay:"$75k–$95k", posted:"Dec 18", screens:"2+ years of CRM, marketing automation or retention marketing, Klaviyo strongly preferred", url:"https://to.indeed.com/aa6fmtf8fgdj"},
       {t:"HubSpot Admin", c:"MNEE App", loc:"Remote, part-time", pay:"$20–$45/hr", posted:"Dec 18", screens:"3+ years administering HubSpot (Marketing Hub and Sales Hub)", url:"https://to.indeed.com/aagfr6pyfhx9"},
-      {t:"Demand Generation Manager & HubSpot Administrator", c:"Instructional Empowerment", loc:"Remote, ET hours", pay:"$105k–$115k", posted:"Dec 11", screens:"8+ years B2B demand gen or marketing ops, plus 3+ years advanced hands-on HubSpot admin", url:"https://to.indeed.com/aaczzkj7lt89"},
       {t:"Email Marketing Specialist", c:"Best Lawyers", loc:"Remote, 14 states only", pay:"$72k–$75k", posted:"Dec 5", screens:"Must live in one of 14 listed states (CO, GA, FL, MA, MN, NC, NJ, NY, PA, SC, TN, TX, UT or VA), no relocation", url:"https://www.linkedin.com/jobs/view/4497571696/"}
     ],
     la: [
@@ -434,7 +434,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
       {t:"CRM Specialist", c:"Dermalogica", loc:"Carson, hybrid", pay:"$30–$35/hr", posted:"Dec 8", screens:"2+ years hands-on email and SMS, with Klaviyo or a comparable ESP", url:"https://www.linkedin.com/jobs/view/4499437209/"},
       {t:"Lifecycle Marketing Manager (Email, SMS & Push)", c:"Wavy Studios", loc:"Los Angeles, hybrid", pay:"$60k–$100k", posted:"Dec 2", screens:"Hands-on Klaviyo, plus a paid 2 to 3 hour work sample", url:"https://to.indeed.com/aazkpr67z2xr"},
       {t:"CRM & Lifecycle Marketing Lead – Chinese Market/Chinese bilingual", c:"Yami", loc:"Brea, on-site", pay:"$80k–$110k", posted:"Dec 1", screens:"Fluent Mandarin and English", url:"https://to.indeed.com/aa8d789klcyn"},
-      {t:"CRM and Student Journey Specialist", c:"Azusa Pacific University", loc:"Azusa, on-site", pay:"$28.53–$32.81/hr", posted:"Dec 1", screens:"Must agree with the university's Christian mission", url:"https://to.indeed.com/aa7nkrw6p2wd"}
+      {t:"Slate and Student Journey Specialist", c:"Azusa Pacific University", loc:"Azusa, on-site", pay:"$28.53–$32.81/hr", posted:"Dec 1", screens:"Must agree with the university's Christian mission", url:"https://to.indeed.com/aa7nkrw6p2wd"}
     ]
   };
 
@@ -771,7 +771,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
     data.vote = btn && btn.value ? btn.value : "yes";
     data.card = currentCard;
   });
-  wire("report-form", "report-note", "You're on the list for Monday.");
+  wire("report-form", "report-note", "You're on the list.");
   wire("story-form", "story-note", "Thanks. Tony reviews every story before it goes live.", null, validateStory);
   wire("stuck-form", "stuck-note", "Got it. Thanks for telling us.");
 
